@@ -1,46 +1,72 @@
-Accident Severity & Hotspot Predictor
+# 🚦 Accident Severity & Hotspot Predictor
 
+## 📌 Project Overview
+This project focuses on analyzing large-scale road accident data to identify accident-prone locations, peak accident hours, and predict accident severity based on weather conditions. The insights generated can help authorities and commuters take preventive measures to reduce accident risks.
 
-Project Overview
-This project analyzes road accident data to identify high-risk locations and take measures to reduce accident rates. Additionally, it predicts accident severity under different weather conditions, enabling preventive actions.
+## 📊 Dataset
+The dataset consists of traffic accident records across the United States from **2016 to 2023**.  
+Source: Kaggle – US Accidents Dataset  
 
-Dataset
-The dataset contains records of traffic accidents in the United States from 2016 to 2023. It is sourced from Kaggle: US Accidents Dataset.
+## 🎯 Objectives
+- Identify accident hotspots and high-risk locations  
+- Analyze rush hours with maximum accident occurrences  
+- Predict accident severity using weather and environmental conditions  
 
-Objectives
-1.Detect accident hotspots and suggest measures to reduce accidents.
-2.Identify rush hours with high accident probability.
-3.Predict accident severity based on weather and environmental conditions.
+## 📈 Data Visualization
+Exploratory data analysis was performed using the raw dataset.  
+- Correlation heatmaps were generated to identify factors influencing accident severity  
+- Various charts were created to understand data distribution and trends  
+All visualizations are available in `visualization.ipynb`.
 
-Data Visualization
-Visualizations were performed to analyze trends and correlations in the data. A correlation heatmap was generated to highlight factors most affecting accident severity, and various charts were created to understand attribute distributions. These visualizations are available in visualization.ipynb.
+## 🧹 Data Preprocessing
+- Missing values were handled using `SimpleImputer` with median strategy  
+- Irrelevant columns were removed to improve prediction accuracy  
+- Categorical variables were encoded into numerical values using `LabelEncoder`  
+- Features were scaled using `StandardScaler`  
+Preprocessing steps are implemented in `us_accident_preprocess.ipynb`.
 
-Data Preprocessing
-Missing values were handled using Python’s SimpleImputer from the sklearn library, replacing missing entries with median values. Irrelevant columns were removed to refine the dataset, and categorical features were encoded numerically using LabelEncoder. The preprocessing steps are in us_accident_preprocess.ipynb.
+## 📍 Accident Hotspot Detection
+Accident hotspots were identified using the **DBSCAN clustering algorithm**, which detects high-density regions of accident occurrences.
+- Distance between points was calculated using the Euclidean distance formula  
+- An epsilon radius of **36.6 km** was considered  
+The resulting clusters highlight areas such as intersections, sharp turns, and road bumps with high accident density.  
+Implemented in `hotspot_prediction.ipynb`.
 
-Accident Hotspot Detection
-Accident hotspots were identified using DBSCAN, a density-based clustering algorithm.
+## ⏰ Rush Hour Analysis
+Rush hours were identified using visualization techniques.
+- Bar plots were generated using `matplotlib` and `seaborn`
+- Accident frequency was analyzed over a 24-hour time frame  
+This analysis clearly highlights peak accident hours.
 
-*eps: Neighborhood radius (36.6 km based on Earth’s radius)
-*min_points: Minimum points to form a cluster
-The Euclidean distance formula was used to determine distances between points. Clusters reveal areas with high accident concentration, often caused by intersections, bumps, or sharp turns. This analysis is in hotspot_prediction.ipynb.
+## 🤖 Accident Severity Prediction
+A **Multilayer Perceptron (MLP) neural network** was used to predict accident severity based on weather conditions.
 
-Rush Hour Analysis
-Rush hours were identified using bar plots from matplotlib and seaborn, showing accident counts over 24 hours. This helps pinpoint peak accident periods, allowing targeted interventions.
+**Model Configuration:**
+- Hidden layers: **128 → 64 → 32 → 16**
+- Activation function: ReLU
+- Optimizer: Adam
+- Regularization (alpha): 1e-4
+- Max iterations: 250  
 
-Predicting Accident Severity Based on Weather Conditions
-For severity prediction, a Multilayer Perceptron (MLP) classifier is used with the following architecture:
+The model was trained on scaled and imputed data to predict accident severity levels.  
+Implementation is available in `us_accident_training_based_on_weather_conditions.ipynb`.
 
-*Hidden layers: 128 → 64 → 32 → 16 neurons
-*Activation function: ReLU
-*Optimizer: Adam
-*Regularization (alpha): 1e-4
-*Training iterations: 250
-The workflow includes imputing missing values, scaling features, splitting data into train and test sets, and training the MLP model. This improved architecture provides better modeling of complex patterns in accident severity.
+## ⚙️ Prerequisites
+- Python **3.8 or higher**
+- Jupyter Notebook / JupyterLab
+- Git (optional)
 
-Future Scope
-This project can be expanded by connecting IoT sensors (e.g., on-road weather sensors or traffic cameras) to the trained MLP model using a Raspberry Pi. Real-time environmental and traffic data can be fed into the model to predict accident severity dynamically, enabling proactive safety measures. Additionally, further enhancements can include:
+### Required Python Libraries
+- numpy  
+- pandas  
+- matplotlib  
+- seaborn  
+- scikit-learn  
+- scipy  
 
-*Real-time accident alert systems for drivers
-*Integration with smart traffic management systems
-*Deployment as a web or mobile application for public use
+## 🛠️ Installation
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/accident-severity-hotspot-predictor.git
+cd accident-severity-hotspot-predictor
